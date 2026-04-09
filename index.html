@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edgard Mbayen Mbayen | Product Manager — AI, Video & Enterprise Scale</title>
+<meta name="description" content="Senior Product Manager with 12 years in software. Built AI-powered products, APIs, and B2B SaaS platforms for enterprise. Let's give everyone a voice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   DESIGN TOKENS — Inspired by Natter
+   ======================================== */
+:root {
+  --primary: #0050ff;
+  --primary-hover: #002a85;
+  --black: #000;
+  --white: #fff;
+  --neutral-1: #eff1f4;
+  --neutral-2: #e8e6e3;
+  --border-dark: rgba(0,0,0,0.1);
+  --border-white: rgba(255,255,255,0.2);
+  --text-body: #000;
+  --text-body-white: rgba(255,255,255,0.6);
+  --text-faded: rgba(0,0,0,0.4);
+  --gradient-1: #ff8308;
+  --gradient-2: #ff5043;
+  --gradient-3: #392bd5;
+  --glass-bg: rgba(255,255,255,0.84);
+  --glass-blur: blur(7px);
+  --container: 1138px;
+  --container-lg: 1428px;
+  --container-sm: 832px;
+  --navbar-height: 72px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--text-body);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+::selection {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* ========================================
+   LOADER
+   ======================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.6s var(--ease), visibility 0.6s;
+}
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-faded);
+}
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--neutral-1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  animation: loaderSlide 1.2s var(--ease) infinite;
+  transform-origin: left;
+}
+@keyframes loaderSlide {
+  0% { transform: scaleX(0) translateX(0); }
+  50% { transform: scaleX(0.6) translateX(30%); }
+  100% { transform: scaleX(0) translateX(100%); }
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navbar-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-dark);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.navbar.scrolled .navbar-bg { opacity: 1; }
+.navbar-inner {
+  width: 100%;
+  max-width: var(--container-lg);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.navbar-logo {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navbar-logo .dot {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: inline-block;
+}
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.navbar-links a {
+  font-size: 14px;
+  font-weight: 400;
+  transition: opacity 0.2s var(--ease);
+}
+.navbar-links a:hover { opacity: 0.5; }
+.navbar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 39px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 200px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.35s var(--ease);
+}
+.navbar-cta:hover { background: var(--primary-hover); }
+
+/* Mobile menu */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.mobile-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--black);
+  transition: all 0.3s var(--ease);
+  display: block;
+}
+
+/* ========================================
+   SECTIONS BASE
+   ======================================== */
+.section {
+  padding: 96px 24px;
+}
+.section.large-pad { padding: 144px 24px; }
+.section.small-pad { padding: 48px 24px; }
+.section.dark {
+  background: var(--black);
+  color: var(--white);
+}
+.section.neutral {
+  background: var(--neutral-1);
+}
+.section.gradient-bg {
+  background: linear-gradient(180deg, var(--white), var(--neutral-1));
+}
+.section.gradient-bg-reverse {
+  background: linear-gradient(180deg, var(--neutral-1), var(--white));
+}
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+}
+.container.wide { max-width: var(--container-lg); }
+.container.narrow { max-width: var(--container-sm); }
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+.heading-xl {
+  font-size: clamp(40px, 5.3vw, 76px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.heading-large {
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.heading-h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.heading-h3 {
+  font-size: clamp(24px, 2.5vw, 33px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.heading-h4 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.heading-h5 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-faded);
+}
+.subtitle.on-dark { color: var(--text-body-white); }
+.body-large {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.body-text {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.small-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Keyword highlight — signature Natter style */
+.highlight {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 0px 8px 4px 6px;
+  display: inline;
+  line-height: 1.4;
+}
+
+.text-faded { color: var(--text-faded); }
+.text-white-faded { color: var(--text-body-white); }
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 24px;
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 200px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text-body);
+  border: 1px solid var(--border-dark);
+}
+.btn-secondary:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: transparent;
+}
+.btn-white {
+  background: var(--white);
+  color: var(--black);
+}
+.btn-white:hover {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border-white);
+}
+.btn-ghost-white {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border-white);
+}
+.btn-ghost-white:hover {
+  background: var(--white);
+  color: var(--black);
+}
+.btn-small {
+  height: 39px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover svg { transform: translateX(3px); }
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg canvas {
+  width: 100%;
+  height: 100%;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 8px;
+  background: var(--neutral-1);
+  border-radius: 200px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: fadeInUp 0.8s var(--ease) 0.3s both;
+}
+.hero-badge .pulse {
+  width: 8px;
+  height: 8px;
+  background: #38dd2f;
+  border-radius: 50%;
+  position: relative;
+}
+.hero-badge .pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(56, 221, 47, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+.hero-heading {
+  animation: fadeInUp 0.8s var(--ease) 0.5s both;
+}
+.hero-paragraph {
+  max-width: 600px;
+  color: var(--text-faded);
+  animation: fadeInUp 0.8s var(--ease) 0.7s both;
+}
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  animation: fadeInUp 0.8s var(--ease) 0.9s both;
+}
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeInUp 0.8s var(--ease) 1.2s both;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--border-dark);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--primary);
+  animation: scrollDown 2s var(--ease) infinite;
+}
+@keyframes scrollDown {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========================================
+   WHY NATTER FIT SECTION
+   ======================================== */
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 48px;
+}
+.fit-card {
+  background: var(--neutral-1);
+  border-radius: 6px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.2s var(--ease);
+}
+.fit-card:hover { background: var(--neutral-2); }
+.fit-card-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--white);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.fit-card p {
+  color: var(--text-faded);
+  line-height: 1.5;
+}
+
+/* ========================================
+   METRICS / STATS
+   ======================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 48px;
+}
+.metric-card {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 6px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.metric-number {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.metric-label {
+  font-size: 14px;
+  color: var(--text-body-white);
+  line-height: 1.4;
+}
+
+/* ========================================
+   EXPERIENCE TIMELINE
+   ======================================== */
+.timeline {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  padding: 48px 0;
+  border-top: 1px solid var(--border-dark);
+  position: relative;
+}
+.timeline-item:last-child {
+  border-bottom: 1px solid var(--border-dark);
+}
+.timeline-date {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-faded);
+  padding-top: 4px;
+}
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.timeline-company {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.timeline-achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.timeline-achievement {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(0,0,0,0.7);
+}
+.timeline-achievement::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  margin-top: 8px;
+}
+.timeline-achievement strong {
+  color: var(--black);
+  font-weight: 600;
+}
+
+/* ========================================
+   BENTO SKILLS
+   ======================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 48px;
+}
+.bento-card {
+  background: var(--neutral-1);
+  border-radius: 6px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background 0.2s var(--ease);
+}
+.bento-card:hover { background: var(--neutral-2); }
+.bento-card.span-2 { grid-column: span 2; }
+.bento-card.dark {
+  background: var(--black);
+  color: var(--white);
+}
+.bento-card.dark:hover { background: #111; }
+.bento-card.gradient {
+  background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2) 50%, var(--gradient-3) 75%);
+  color: var(--white);
+}
+.bento-card.gradient:hover { opacity: 0.95; }
+.bento-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.bento-card.dark .bento-tag { opacity: 0.4; }
+.bento-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.bento-item {
+  padding: 6px 14px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 200px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.bento-card.dark .bento-item {
+  background: rgba(255,255,255,0.1);
+}
+.bento-card.gradient .bento-item {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ========================================
+   EDUCATION
+   ======================================== */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 48px;
+}
+.edu-card {
+  background: var(--neutral-1);
+  border-radius: 6px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.edu-card .school {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.edu-card .degree { font-weight: 500; }
+.edu-card .year {
+  font-size: 14px;
+  color: var(--text-faded);
+}
+
+/* ========================================
+   LOGO MARQUEE
+   ======================================== */
+.marquee-section {
+  overflow: hidden;
+  padding: 48px 0;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 80px;
+  animation: marqueeSlide 30s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  font-size: 20px;
+  font-weight: 500;
+  opacity: 0.35;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.marquee-item .icon-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.marquee-scrim-left,
+.marquee-scrim-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-scrim-left {
+  left: 0;
+  background: linear-gradient(90deg, var(--white), transparent);
+}
+.marquee-scrim-right {
+  right: 0;
+  background: linear-gradient(90deg, transparent, var(--white));
+}
+@keyframes marqueeSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+.cta-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.cta-section .heading-large {
+  max-width: 700px;
+}
+.cta-section .body-large {
+  max-width: 550px;
+  color: var(--text-faded);
+}
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.cta-card {
+  background: var(--black);
+  border-radius: 6px;
+  padding: 64px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  color: var(--white);
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(0, 80, 255, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(57, 43, 213, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cta-card .heading-large { position: relative; z-index: 1; }
+.cta-card p { position: relative; z-index: 1; color: var(--text-body-white); max-width: 500px; }
+.cta-card .cta-buttons { position: relative; z-index: 1; }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 48px 24px;
+}
+.footer-inner {
+  max-width: var(--container-lg);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-white);
+}
+.footer-logo {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-logo .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+}
+.footer-links a:hover { opacity: 1; }
+.footer-copy {
+  font-size: 14px;
+  opacity: 0.4;
+}
+
+/* ========================================
+   SECTION HEADERS
+   ======================================== */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 650px;
+}
+.section-header.centered {
+  text-align: center;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TWO-COL FEATURE
+   ======================================== */
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 128px;
+  align-items: center;
+  padding: 64px 0;
+}
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-text p { color: var(--text-faded); line-height: 1.6; }
+.feature-visual {
+  background: var(--neutral-1);
+  border-radius: 6px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Visual cards for feature sections */
+.visual-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.chart-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chart-label {
+  font-size: 13px;
+  font-weight: 500;
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--text-faded);
+}
+.chart-bar {
+  height: 32px;
+  border-radius: 6px;
+  background: var(--primary);
+  transition: width 1.5s var(--ease);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+.chart-bar span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+}
+.chart-bar.orange { background: var(--gradient-1); }
+.chart-bar.red { background: var(--gradient-2); }
+.chart-bar.purple { background: var(--gradient-3); }
+
+/* Natter-connection visual */
+.natter-fit-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.natter-fit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--white);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.natter-fit-row .natter-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 200px;
+  background: rgba(0, 80, 255, 0.1);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.natter-fit-row .arrow {
+  margin-left: auto;
+  opacity: 0.3;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 991px) {
+  .navbar-links { display: none; }
+  .mobile-toggle { display: flex; }
+  .feature-row { grid-template-columns: 1fr; gap: 48px; }
+  .feature-row.reverse { direction: ltr; }
+  .bento-grid { grid-template-columns: 1fr 1fr; }
+  .bento-card.span-2 { grid-column: span 1; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media (max-width: 767px) {
+  .heading-xl { font-size: 36px; }
+  .heading-large { font-size: 32px; }
+  .section { padding: 64px 20px; }
+  .section.large-pad { padding: 80px 20px; }
+  .fit-grid { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .cta-card { padding: 48px 24px; }
+  .hero-buttons { flex-direction: column; width: 100%; }
+  .hero-buttons .btn { width: 100%; }
+  .cta-buttons { flex-direction: column; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+
+/* ========================================
+   COUNTER ANIMATION
+   ======================================== */
+.counter { display: inline-block; }
+
+/* ========================================
+   MOBILE MENU OVERLAY
+   ======================================== */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), visibility 0.3s;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.mobile-menu-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* ========================================
+   LANGUAGES ROW
+   ======================================== */
+.lang-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+}
+.lang-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lang-name { font-weight: 500; }
+.lang-level {
+  font-size: 13px;
+  color: var(--text-faded);
+}
+.lang-bar {
+  width: 80px;
+  height: 3px;
+  background: var(--neutral-2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.lang-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 1s var(--ease);
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-text">Edgard Mbayen Mbayen</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">&times;</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#experience" onclick="document.getElementById('mobileMenu').classList.remove('open')">Experience</a>
+  <a href="#skills" onclick="document.getElementById('mobileMenu').classList.remove('open')">Skills</a>
+  <a href="#education" onclick="document.getElementById('mobileMenu').classList.remove('open')">Education</a>
+  <a href="mailto:edmbayen@gmail.com?subject=Let's%20Talk%20%E2%80%94%20Product%20Manager%20at%20Natter&body=Hi%20Edgard%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20the%20Product%20Manager%20role%20at%20Natter." class="btn btn-primary btn-small">Get in Touch</a>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-bg"></div>
+  <div class="navbar-inner">
+    <a href="#" class="navbar-logo"><span class="dot"></span>EMM</a>
+    <div class="navbar-links">
+      <a href="#about">About</a>
+      <a href="#why-natter">Why Natter</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+    <a href="mailto:edmbayen@gmail.com?subject=Let's%20Talk%20%E2%80%94%20Product%20Manager%20at%20Natter&body=Hi%20Edgard%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20the%20Product%20Manager%20role%20at%20Natter." class="navbar-cta">Get in Touch</a>
+    <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Open to new opportunities
+    </div>
+    <h1 class="heading-xl hero-heading">
+      Product manager who ships features that <span class="highlight">give everyone a voice</span>
+    </h1>
+    <p class="body-large hero-paragraph">
+      12 years in software. 10 in product. Built AI-powered products, APIs, and B2B SaaS platforms at enterprise scale. Ready to define what gets built at Natter.
+    </p>
+    <div class="hero-buttons">
+      <a href="mailto:edmbayen@gmail.com?subject=Let's%20Talk%20%E2%80%94%20Product%20Manager%20at%20Natter&body=Hi%20Edgard%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20the%20Product%20Manager%20role%20at%20Natter." class="btn btn-primary">
+        Send Me an Email
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+      </a>
+      <a href="#experience" class="btn btn-secondary">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-section">
+  <div class="marquee-scrim-left"></div>
+  <div class="marquee-scrim-right"></div>
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="icon-dot"></span>AI/ML Product Delivery</span>
+    <span class="marquee-item"><span class="icon-dot"></span>API & Platform Architecture</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Enterprise B2B SaaS</span>
+    <span class="marquee-item"><span class="icon-dot"></span>0-to-1 Product Builds</span>
+    <span class="marquee-item"><span class="icon-dot"></span>NLP & Video Intelligence</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Roadmap Ownership</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Cross-Functional Leadership</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Design Sprints</span>
+    <span class="marquee-item"><span class="icon-dot"></span>OKRs & RICE Prioritization</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Customer Discovery</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><span class="icon-dot"></span>AI/ML Product Delivery</span>
+    <span class="marquee-item"><span class="icon-dot"></span>API & Platform Architecture</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Enterprise B2B SaaS</span>
+    <span class="marquee-item"><span class="icon-dot"></span>0-to-1 Product Builds</span>
+    <span class="marquee-item"><span class="icon-dot"></span>NLP & Video Intelligence</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Roadmap Ownership</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Cross-Functional Leadership</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Design Sprints</span>
+    <span class="marquee-item"><span class="icon-dot"></span>OKRs & RICE Prioritization</span>
+    <span class="marquee-item"><span class="icon-dot"></span>Customer Discovery</span>
+  </div>
+</div>
+
+<!-- ============ METRICS ============ -->
+<section class="section gradient-bg" id="about">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="subtitle">Impact in Numbers</span>
+      <h2 class="heading-large">Shipped products that move metrics</h2>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card reveal reveal-delay-1">
+        <span class="metric-number"><span class="counter" data-target="1.5" data-suffix="M" data-decimals="1">0</span></span>
+        <span class="metric-label">New ARR from multi-custodian feature shipped at Croesus</span>
+      </div>
+      <div class="metric-card reveal reveal-delay-2">
+        <span class="metric-number"><span class="counter" data-target="70" data-suffix="%">0</span></span>
+        <span class="metric-label">Reduction in advisor criteria-generation time via NLP search</span>
+      </div>
+      <div class="metric-card reveal reveal-delay-3">
+        <span class="metric-number"><span class="counter" data-target="1000" data-suffix="+">0</span></span>
+        <span class="metric-label">Users onboarded in 3 months on GoTest (0-to-1 platform)</span>
+      </div>
+      <div class="metric-card reveal reveal-delay-4">
+        <span class="metric-number"><span class="counter" data-target="200" data-suffix="%">0</span></span>
+        <span class="metric-label">SLA improvement from backend automation overhaul</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY NATTER ============ -->
+<section class="section" id="why-natter">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="subtitle">Why Natter</span>
+      <h2 class="heading-large">Built for this exact intersection</h2>
+      <p class="body-large text-faded">Natter sits at the intersection of AI, video, and enterprise scale. So does my career.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card reveal reveal-delay-1">
+        <div class="fit-card-icon">&#x1F9E0;</div>
+        <h3 class="heading-h5">AI/ML Product Delivery</h3>
+        <p>Shipped a natural language search feature at Croesus that became the highest-adoption release of the year. Identified the opportunity through client interviews, championed it through prototyping, and delivered it from concept to production.</p>
+      </div>
+      <div class="fit-card reveal reveal-delay-2">
+        <div class="fit-card-icon">&#x2699;&#xFE0F;</div>
+        <h3 class="heading-h5">API & Infrastructure Thinking</h3>
+        <p>Delivered internal APIs for Desjardins. Led a full backend overhaul at SweetIQ, transitioning manual processes to API-automated services. Comfortable in the architecture conversations that shape developer-facing products.</p>
+      </div>
+      <div class="fit-card reveal reveal-delay-3">
+        <div class="fit-card-icon">&#x1F3E2;</div>
+        <h3 class="heading-h5">Enterprise Scale</h3>
+        <p>Built products used by thousands of advisors at major financial institutions. Operated within SAFe frameworks, managed $3M development budgets, and aligned cross-functional teams across four product lines simultaneously.</p>
+      </div>
+      <div class="fit-card reveal reveal-delay-4">
+        <div class="fit-card-icon">&#x1F680;</div>
+        <h3 class="heading-h5">Ownership & Ambiguity</h3>
+        <p>Led 0-to-1 discovery for GoTest. Ran design sprints, validation interviews, and defined the initial roadmap. 1,000+ users in 3 months. Thrives with imperfect information and moves fast without losing rigor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NATTER FIT FEATURE ROW ============ -->
+<section class="section neutral">
+  <div class="container">
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="subtitle">Perfect Alignment</span>
+        <h2 class="heading-h2">What Natter needs,<br>I've already done</h2>
+        <p>Every core responsibility in the Product Manager role maps directly to work I've shipped, teams I've led, and results I've delivered across AI products, API platforms, and enterprise SaaS.</p>
+      </div>
+      <div class="feature-visual">
+        <div class="natter-fit-visual">
+          <div class="natter-fit-row">
+            <span class="natter-tag">Natter</span>
+            Define what gets built and why
+            <span class="arrow">&rarr;</span>
+          </div>
+          <div class="natter-fit-row">
+            <span class="natter-tag">Edgard</span>
+            Owned PMS roadmap for 4 product lines
+            <span class="arrow">&check;</span>
+          </div>
+          <div class="natter-fit-row">
+            <span class="natter-tag">Natter</span>
+            Work closely with engineering
+            <span class="arrow">&rarr;</span>
+          </div>
+          <div class="natter-fit-row">
+            <span class="natter-tag">Edgard</span>
+            Software engineering background + API delivery
+            <span class="arrow">&check;</span>
+          </div>
+          <div class="natter-fit-row">
+            <span class="natter-tag">Natter</span>
+            Ship features at enterprise scale
+            <span class="arrow">&rarr;</span>
+          </div>
+          <div class="natter-fit-row">
+            <span class="natter-tag">Edgard</span>
+            Delivered for Desjardins, Cdiscount, UGC
+            <span class="arrow">&check;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="subtitle">Experience</span>
+      <h2 class="heading-large">10 years of shipping product</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Sep 2025 &mdash; Present</div>
+        <div class="timeline-content">
+          <span class="timeline-company">EMB &middot; Montreal, Canada</span>
+          <h3 class="heading-h4">Trader</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement">Trades derivatives and futures using rules-based systematic strategies; developed frameworks covering market entry, position sizing, and risk management.</div>
+            <div class="timeline-achievement">Built a <strong>17,000+ follower</strong> community on TikTok publishing market analysis and trading insights.</div>
+            <div class="timeline-achievement">Applies firsthand market experience to product thinking: risk workflows, investor decision-making under uncertainty, and financial transaction design.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Jan 2023 &mdash; Jun 2025</div>
+        <div class="timeline-content">
+          <span class="timeline-company">Croesus &middot; Montreal, Canada</span>
+          <h3 class="heading-h4">Senior Product Manager</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement"><strong>Flagship AI/ML delivery:</strong> Shipped a natural language search feature that reduced advisor criteria-generation time by 70% &mdash; the highest-adoption feature of the year.</div>
+            <div class="timeline-achievement"><strong>Top revenue feature:</strong> Owned full lifecycle delivery of the multi-custodian capability, now generating <strong>$1.5M in ARR</strong>.</div>
+            <div class="timeline-achievement"><strong>Innovation Lead:</strong> Ran design thinking workshops, conducted market research and user interviews, co-built prototypes with the lab.</div>
+            <div class="timeline-achievement"><strong>Roadmap ownership:</strong> Defined and owned the PMS innovation roadmap, aligning quarterly priorities with company OKRs using RICE and WSJF.</div>
+            <div class="timeline-achievement">Built the product practice from scratch for <strong>20 Product Owners and UX designers</strong> across four product lines.</div>
+            <div class="timeline-achievement">Redesigned end-to-end client request workflow: delivery velocity <strong>+38%</strong>, NPS <strong>+35%</strong>.</div>
+            <div class="timeline-achievement">Automated PRD generation using AI tooling, accelerating delivery velocity by <strong>30%</strong> across all squads.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Jul 2020 &mdash; Dec 2022</div>
+        <div class="timeline-content">
+          <span class="timeline-company">Alithya &middot; Montreal, Canada</span>
+          <h3 class="heading-h4">Senior Product Manager</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement"><strong>GoTest (0-to-1):</strong> Led discovery for an internal test automation platform &mdash; design sprint, validation interviews, roadmap. Results: <strong>1,000+ users in 3 months</strong>, +10% MoM revenue, 85% retention.</div>
+            <div class="timeline-achievement"><strong>Desjardins:</strong> Delivered internal APIs and platform enhancements for one of North America's largest financial institutions within a SAFe framework.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Mar 2018 &mdash; Jun 2020</div>
+        <div class="timeline-content">
+          <span class="timeline-company">SweetIQ &middot; Montreal, Canada</span>
+          <h3 class="heading-h4">Product Manager</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement">Led backend platform overhaul: <strong>reduced SLAs by 200%</strong>, cut operational costs by <strong>50%+</strong>, decreased inbound support by <strong>35%</strong>.</div>
+            <div class="timeline-achievement">Built roadmap using OKRs, market data, customer feedback, and usage metrics (Mixpanel, GA, Intercom).</div>
+            <div class="timeline-achievement">Confirmed pain points through client interviews, customer journey mapping, and cross-functional workshops.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Oct 2016 &mdash; Aug 2017</div>
+        <div class="timeline-content">
+          <span class="timeline-company">Brains &middot; Paris, France</span>
+          <h3 class="heading-h4">Product Manager</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement">Defined roadmap for all digital platforms (mobile apps, website, mobile web) for UGC, one of Europe's largest cinema groups.</div>
+            <div class="timeline-achievement">Shipped mobile app that improved App Store rating from <strong>1.5 to 4.5 stars</strong> and reduced support requests by 20%.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Nov 2014 &mdash; Sep 2016</div>
+        <div class="timeline-content">
+          <span class="timeline-company">PureAgency.com &middot; Paris, France</span>
+          <h3 class="heading-h4">Mobile Product Manager</h3>
+          <div class="timeline-achievements">
+            <div class="timeline-achievement">Shipped multiple mobile apps 0-to-1 across iOS, Android, Xamarin, and Apple Watch for Cdiscount (#1 French e-commerce) and LCL Private Bank.</div>
+            <div class="timeline-achievement">Contributed to 4 successful pre-sales wins; managed cross-functional teams across France and Serbia.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS BENTO ============ -->
+<section class="section gradient-bg" id="skills">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="subtitle">Skills & Expertise</span>
+      <h2 class="heading-large">Full-stack product thinking</h2>
+    </div>
+    <div class="bento-grid">
+
+      <div class="bento-card span-2 gradient reveal reveal-delay-1">
+        <span class="bento-tag">Product Management</span>
+        <h3 class="heading-h5">Core PM Discipline</h3>
+        <div class="bento-items">
+          <span class="bento-item">Roadmap Ownership</span>
+          <span class="bento-item">RICE / WSJF</span>
+          <span class="bento-item">OKRs</span>
+          <span class="bento-item">Agile / Scrum / SAFe</span>
+          <span class="bento-item">User Story Writing</span>
+          <span class="bento-item">Sprint Planning</span>
+          <span class="bento-item">Backlog Refinement</span>
+          <span class="bento-item">Design Sprints</span>
+          <span class="bento-item">Product-Market Fit</span>
+        </div>
+      </div>
+
+      <div class="bento-card dark reveal reveal-delay-2">
+        <span class="bento-tag">Technical</span>
+        <h3 class="heading-h5">Engineering DNA</h3>
+        <div class="bento-items">
+          <span class="bento-item">APIs</span>
+          <span class="bento-item">Platform Architecture</span>
+          <span class="bento-item">AI/ML Features</span>
+          <span class="bento-item">NLP</span>
+          <span class="bento-item">Mobile (iOS/Android)</span>
+          <span class="bento-item">Web Services</span>
+        </div>
+      </div>
+
+      <div class="bento-card reveal reveal-delay-1">
+        <span class="bento-tag">AI Tools</span>
+        <h3 class="heading-h5">AI-Augmented</h3>
+        <div class="bento-items">
+          <span class="bento-item">Claude Code</span>
+          <span class="bento-item">ChatGPT</span>
+          <span class="bento-item">Gemini</span>
+          <span class="bento-item">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="bento-card reveal reveal-delay-2">
+        <span class="bento-tag">PM Tools</span>
+        <h3 class="heading-h5">Tooling</h3>
+        <div class="bento-items">
+          <span class="bento-item">JIRA</span>
+          <span class="bento-item">Confluence</span>
+          <span class="bento-item">Productboard</span>
+          <span class="bento-item">Asana</span>
+        </div>
+      </div>
+
+      <div class="bento-card dark reveal reveal-delay-3">
+        <span class="bento-tag">Analytics</span>
+        <h3 class="heading-h5">Data-Driven</h3>
+        <div class="bento-items">
+          <span class="bento-item">Mixpanel</span>
+          <span class="bento-item">Google Analytics</span>
+          <span class="bento-item">Intercom</span>
+          <span class="bento-item">Optimizely</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Languages -->
+    <div class="reveal" style="margin-top: 48px;">
+      <div class="bento-card" style="background: var(--white); border: 1px solid var(--border-dark);">
+        <span class="bento-tag" style="color: var(--text-faded);">Languages</span>
+        <div class="lang-row">
+          <div class="lang-item">
+            <span class="lang-name">French</span>
+            <span class="lang-level">Native / Bilingual</span>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Full Professional</span>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Spanish</span>
+            <span class="lang-level">Elementary</span>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width: 25%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="subtitle">Education</span>
+      <h2 class="heading-large">Technical foundations</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal reveal-delay-1">
+        <span class="school">EFREI &mdash; Paris</span>
+        <h3 class="heading-h5 degree">Master, Software Engineering & Management</h3>
+        <span class="year">2007 &mdash; 2013</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <span class="school">Jönköping University &mdash; Sweden</span>
+        <h3 class="heading-h5 degree">Master, Information Engineering & Management</h3>
+        <span class="year">2011 &mdash; 2013</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section large-pad" id="contact">
+  <div class="container">
+    <div class="cta-card reveal">
+      <h2 class="heading-large">Let's give everyone<br>a voice &mdash; together</h2>
+      <p class="body-large">I'm ready to define what gets built at Natter. Let's talk about how I can ship features that solve real problems for the world's largest organisations.</p>
+      <div class="cta-buttons">
+        <a href="mailto:edmbayen@gmail.com?subject=Let's%20Talk%20%E2%80%94%20Product%20Manager%20at%20Natter&body=Hi%20Edgard%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20the%20Product%20Manager%20role%20at%20Natter." class="btn btn-white">
+          Send Me an Email
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/edgardmbayen" target="_blank" rel="noopener" class="btn btn-ghost-white">
+          LinkedIn
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo"><span class="dot"></span>Edgard Mbayen Mbayen</span>
+    <div class="footer-links">
+      <a href="mailto:edmbayen@gmail.com">edmbayen@gmail.com</a>
+      <a href="tel:+14384913306">+1 438 491 3306</a>
+      <a href="https://linkedin.com/in/edgardmbayen" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <span class="footer-copy">&copy; 2026</span>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// ---- LOADER ----
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1400);
+});
+
+// ---- NAVBAR SCROLL ----
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  if (st > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  lastScroll = st;
+}, { passive: true });
+
+// ---- SCROLL REVEAL ----
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ---- COUNTER ANIMATION ----
+const counters = document.querySelectorAll('.counter');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimals) || 0;
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = eased * target;
+
+        if (decimals > 0) {
+          el.textContent = '$' + current.toFixed(decimals) + suffix;
+        } else {
+          el.textContent = Math.round(current).toLocaleString() + suffix;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      requestAnimationFrame(update);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// ---- HERO CANVAS: Soft gradient mesh ----
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, time = 0, raf;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.parentElement.clientWidth;
+    h = canvas.parentElement.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+  }
+
+  function draw() {
+    time += 0.003;
+    ctx.clearRect(0, 0, w, h);
+
+    // Soft animated gradient blobs
+    const blobs = [
+      { x: w * 0.3 + Math.sin(time * 0.7) * 80, y: h * 0.4 + Math.cos(time * 0.5) * 60, r: w * 0.35, color: 'rgba(0, 80, 255, 0.04)' },
+      { x: w * 0.7 + Math.cos(time * 0.6) * 100, y: h * 0.5 + Math.sin(time * 0.8) * 50, r: w * 0.3, color: 'rgba(57, 43, 213, 0.03)' },
+      { x: w * 0.5 + Math.sin(time * 0.4) * 60, y: h * 0.3 + Math.cos(time * 0.9) * 70, r: w * 0.25, color: 'rgba(255, 80, 67, 0.02)' },
+    ];
+
+    blobs.forEach(b => {
+      const gradient = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      gradient.addColorStop(0, b.color);
+      gradient.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    // Subtle grid dots
+    ctx.fillStyle = 'rgba(0, 80, 255, 0.04)';
+    const spacing = 60;
+    const offsetX = (time * 10) % spacing;
+    for (let x = -spacing + offsetX; x < w + spacing; x += spacing) {
+      for (let y = 0; y < h; y += spacing) {
+        const dist = Math.sqrt(Math.pow(x - w/2, 2) + Math.pow(y - h/2, 2));
+        const maxDist = Math.sqrt(Math.pow(w/2, 2) + Math.pow(h/2, 2));
+        const alpha = Math.max(0, 1 - dist / maxDist);
+        ctx.globalAlpha = alpha * 0.5;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize);
+})();
+
+// ---- SMOOTH SCROLL for anchor links ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
